@@ -15,6 +15,10 @@ ENTRY = (
 
 
 def main() -> None:
+    # Competition gate is 1-140 characters; refuse to emit an
+    # out-of-gate line instead of writing an entry that cannot score.
+    if not 1 <= len(ENTRY) <= 140:
+        raise SystemExit(f"entry length {len(ENTRY)} outside 1-140 gate")
     target_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     target_dir.mkdir(parents=True, exist_ok=True)
     (target_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
